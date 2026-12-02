@@ -17,11 +17,11 @@
 
 ```bash
 # 安装依赖
-npm install
+npm ci
 
 # 启动开发服务器
 npm run dev
-# 浏览器打开 http://localhost:5173
+# 浏览器打开 http://localhost:5173/kawuzhuguan/
 
 # 生产构建
 npm run build
@@ -29,6 +29,7 @@ npm run build
 
 # 预览构建产物
 npm run preview
+# 浏览器打开 http://localhost:4173/kawuzhuguan/
 ```
 
 ## 功能模块
@@ -105,35 +106,35 @@ npm run preview
 
 ## 部署
 
-项目使用 HashRouter + 相对路径构建（`base: './'`），可部署到任意静态托管平台，手机浏览器均可访问。
+项目保留 HashRouter，默认按 GitHub Pages 项目站点构建（`base: '/kawuzhuguan/'`），手机浏览器也可访问。
+
+源代码根目录的 `index.html` 引用 `/src/main.tsx` 是 Vite 的正常开发入口。执行 `npm run build` 后，`dist/index.html` 会改为引用 `/kawuzhuguan/assets/index-*.js` 和编译后的 CSS。**GitHub Pages 必须部署 `dist/`，不能直接发布源码目录**，否则浏览器会请求 `main.tsx` 并出现 404/白屏。
 
 ### 方式一：GitHub Pages（推荐，免费 + 手机可访问）
 
-1. 在 GitHub 上新建一个仓库（例如 `kawu-admin`）
-2. 把本目录源代码推送到该仓库：
-   ```bash
-   cd kawu-admin
-   git init
-   git add .
-   git commit -m "init"
-   git branch -M main
-   git remote add origin https://github.com/<你的用户名>/kawu-admin.git
+1. 仓库为 [yijiayi1123-tech/kawuzhuguan](https://github.com/yijiayi1123-tech/kawuzhuguan)。当前本地目录已初始化 Git，当前分支为 `main`，`origin` 已指向该仓库，无需重新初始化。
+2. 在本项目目录打开终端，检查待提交文件，并提交、推送代码：
+   ```powershell
+   git status --short
+   git add .github/workflows/deploy.yml .gitignore README.md index.html package.json package-lock.json tsconfig.json vite.config.ts src
+   git diff --cached --stat
+   git commit -m "Fix GitHub Pages production deployment"
    git push -u origin main
    ```
-3. 仓库 `Settings` → `Pages` → Build and deployment 的 Source 选择 **GitHub Actions**
-4. 推送到 main 后自动构建部署（已内置 `.github/workflows/deploy.yml`），完成后即可访问：
-   ```
-   https://<你的用户名>.github.io/kawu-admin/
-   ```
-   手机浏览器直接打开此链接即可使用。
+   仅提交项目源代码和配置；不要把真实人员信息、业务数据、Excel/JSON 备份、`.env` 或密钥加入暂存区。`node_modules/`、`dist/`、TypeScript 构建缓存已忽略，无需上传。
+3. 打开[仓库 Pages 设置](https://github.com/yijiayi1123-tech/kawuzhuguan/settings/pages)，将 `Build and deployment` → `Source` 选择为 **GitHub Actions**。
+4. 在 [Actions](https://github.com/yijiayi1123-tech/kawuzhuguan/actions) 查看 **Deploy to GitHub Pages**：工作流使用 Node.js 24，执行 `npm ci` 和 `npm run build`，校验编译入口和资源路径，只上传 `dist/`，最后部署到 `github-pages` 环境。推送到 `main` 会自动触发；也可以在该工作流页面点击 **Run workflow** 手动触发。若在首次推送后才设置 Pages，可手动重新运行工作流。
+5. `build` 和 `deploy` 均成功后，访问 [卡务助管管理系统](https://yijiayi1123-tech.github.io/kawuzhuguan/)。若仍显示旧页面，使用 Ctrl+F5 强制刷新。手机浏览器可直接打开同一链接。
 
-> 也可以不推送源码，仅把 `dist/` 内容推到一个分支（如 `gh-pages`），Pages Source 选该分支。
+如 GitHub 提示推送被拒绝（远端已有提交），先执行 `git fetch origin` 并检查历史、合并现有修改；不要使用强制推送覆盖远端。GitHub 登录使用 Git Credential Manager 或 SSH，不要将令牌写入代码或 remote URL。
+
+该流程遵循 [Vite 官方 GitHub Pages 部署说明](https://vite.dev/guide/static-deploy.html#github-pages)。
 
 ### 方式二：Netlify 静态部署
 
-1. 执行 `npm run build` 生成 dist/ 目录
+1. 部署到 Netlify 根路径时，执行 `npm run build -- --base=/` 生成 dist/ 目录
 2. 将 dist/ 目录上传到 Netlify（Netlify Drop 拖拽即用）
-3. 或连接 Git 仓库，设置 Build Command: `npm run build`，Publish Directory: `dist`
+3. 或连接 Git 仓库，设置 Build Command: `npm run build -- --base=/`，Publish Directory: `dist`
 
 ### 方式三：本地运行
 

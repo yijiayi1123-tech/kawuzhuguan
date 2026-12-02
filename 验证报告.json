@@ -1,0 +1,80 @@
+{
+  "build": "passed",
+  "workflowArtifactCheck": "passed",
+  "assets": [
+    {
+      "path": "/kawuzhuguan/assets/index-Cwvd6vgQ.js",
+      "status": 200,
+      "contentType": "text/javascript"
+    },
+    {
+      "path": "/kawuzhuguan/assets/index-BJu80gLK.css",
+      "status": 200,
+      "contentType": "text/css"
+    }
+  ],
+  "routes": [
+    {
+      "route": "/",
+      "label": "工作台",
+      "contentLength": 188
+    },
+    {
+      "route": "dashboard",
+      "label": "工作台",
+      "contentLength": 188
+    },
+    {
+      "route": "personnel",
+      "label": "人员管理",
+      "contentLength": 130
+    },
+    {
+      "route": "attendance",
+      "label": "考勤签到",
+      "contentLength": 99
+    },
+    {
+      "route": "work-records",
+      "label": "工作内容记录",
+      "contentLength": 124
+    },
+    {
+      "route": "hours",
+      "label": "工时统计",
+      "contentLength": 261
+    },
+    {
+      "route": "settlement",
+      "label": "多退少补管理",
+      "contentLength": 386
+    },
+    {
+      "route": "settings",
+      "label": "系统设置",
+      "contentLength": 300
+    }
+  ],
+  "hashRouteRefresh": "passed",
+  "indexedDB": {
+    "name": "KawuAssistantDB",
+    "version": 10,
+    "stores": [
+      "attendanceEvents",
+      "attendanceRecords",
+      "fundAccounts",
+      "fundTransactions",
+      "hourAdjustments",
+      "hourTransfers",
+      "monthlySettlements",
+      "operationLogs",
+      "personnel",
+      "settings",
+      "workRecords"
+    ],
+    "defaultSettings": "passed"
+  },
+  "businessSourceFilesUnchanged": 27,
+  "browserErrors": [],
+  "failedRequests": []
+}
